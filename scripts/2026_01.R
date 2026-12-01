@@ -14,7 +14,7 @@ library(tidyverse)
 df <- read_delim(here("data", "day1_task1"), delim = "\t", col_names = FALSE)
 
 res <- df %>% count(X1, sort = T) %>% 
-  slice(1:3) %>% 
+  slice(((n()-2):n())) %>% 
   pull(X1)
 
 res[1]*res[2]*res[3]
