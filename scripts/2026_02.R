@@ -13,7 +13,7 @@ library(tidyverse)
 
 pat <- c("r", "o", "y", "g", "b", "v")
 
-task <- read_file(here("data", "day2_test")) %>% 
+task <- read_file(here("data", "day2_task1")) %>% 
   str_split(pattern="") %>% 
   unlist() %>% 
   tibble() %>% 
