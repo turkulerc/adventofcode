@@ -14,7 +14,7 @@ library(tidyverse)
 pat <- c("r", "o", "y", "g", "b", "v")
 max_pat <- c("r", "v", "b", "g", "y", "o")
 
-task <- read_file(here("data", "day2_test2")) %>% 
+task <- read_file(here("data", "day2_task1")) %>% 
   str_split(pattern="") %>% 
   unlist() %>% 
   tibble() %>% 
