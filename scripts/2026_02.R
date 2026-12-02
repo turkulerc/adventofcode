@@ -12,8 +12,9 @@ library(here)
 library(tidyverse)
 
 pat <- c("r", "o", "y", "g", "b", "v")
+max_pat <- c("r", "v", "b", "g", "y", "o")
 
-task <- read_file(here("data", "day2_task1")) %>% 
+task <- read_file(here("data", "day2_test2")) %>% 
   str_split(pattern="") %>% 
   unlist() %>% 
   tibble() %>% 
@@ -25,8 +26,12 @@ first_pos <- which(str_detect(pat, first_letter))
 df <- bind_rows(bind_cols(pattern = first_letter,
                             loc = first_pos),
                   task) %>% 
+  mutate(pattern = factor(pattern, levels = max_pat))
+
+df <- df %>% 
+  arrange(pattern) %>% 
   rowwise() %>% 
-  mutate(loc = which(str_detect(pat, pattern))) %>% 
+  mutate(loc = which(str_detect(pat, as.character(pattern)))) %>% 
   ungroup() %>% 
   mutate(loc_new = loc + 6 * cumsum(c(0, diff(loc) <= 0)))
 
